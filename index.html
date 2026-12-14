@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Federico Castro — diseñador industrial. Portfolio de producto: prototipos, planos de fabricación y marcas propias.">
+<meta property="og:title" content="Federico Castro — Diseño industrial">
+<meta property="og:description" content="Diseño productos y los llevo hasta la pieza fabricada.">
+<meta property="og:type" content="website">
+<style>:root{color-scheme:dark}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Federico Castro</title>
+<meta name="x-viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Portfolio of Argentine industrial designer Federico Castro, presented as a horizontal gallery of full-bleed photographs and short videos that you swipe or arrow through. Each panel shows one project — a lighting brand, a perforated steel pergola, folding furniture, a slip-cast ceramic teapot, a folding scooter, a cargo bike — with its technical drawings, nesting layouts and fabrication sheets hidden behind a detail view. Reads like a dark exhibition room or a designer's showreel rather than a document.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Inter:wght@400;500&display=swap">
+<style>
+/* Sala horizontal: cada panel es una imagen a sangre; el dato tecnico vive detras de una ficha. */
+:root{
+  --tinta:#0A0908;        /* negro calido */
+  --humo:#141210;
+  --marfil:#EFE7D7;
+  --tiza:rgba(239,231,215,.58);
+  --filo:#00C2B5;
+  --linea:rgba(239,231,215,.16);
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --texto:"Inter","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--tinta);color:var(--marfil);
+  font-family:var(--texto);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--filo);color:var(--tinta)}
+
+/* ---------- scroller ---------- */
+.sala{
+  height:100%;display:flex;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.sala::-webkit-scrollbar{display:none}
+.panel{
+  position:relative;flex:0 0 100%;min-width:0;height:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  overflow:hidden;background:var(--humo);
+}
+
+/* ---------- media a sangre ---------- */
+.lienzo{position:absolute;inset:0}
+.lienzo img,.lienzo video{
+  width:100%;height:100%;object-fit:cover;display:block;
+  max-width:100%;
+}
+.lienzo.contener img,.lienzo.contener video{object-fit:contain;padding:6vh 5vw 22vh}
+.velo{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(10,9,8,.96) 0%,rgba(10,9,8,.86) 20%,rgba(10,9,8,.42) 48%,rgba(10,9,8,.18) 72%,rgba(10,9,8,.5) 100%);
+}
+
+/* ---------- cartel ---------- */
+.cartel{
+  position:absolute;left:0;right:0;bottom:0;
+  padding-left:max(28px,env(safe-area-inset-left,0px));
+  padding-right:max(28px,env(safe-area-inset-right,0px));
+  padding-block:0 clamp(44px,8vh,86px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+}
+.marca{
+  font-family:var(--display);
+  font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:clamp(2.3rem,7.2vw,5.6rem);
+  line-height:.92;letter-spacing:-.025em;text-transform:uppercase;
+  margin:0;text-wrap:balance;
+}
+.marca em{font-style:normal;display:block;margin-top:.34em;font-size:.3em;letter-spacing:.17em;
+  font-variation-settings:"wdth" 88,"wght" 500;opacity:.6}
+.bajada{
+  margin:0;max-width:34ch;font-size:clamp(.95rem,1.5vw,1.08rem);
+  line-height:1.5;color:var(--tiza);
+}
+.rotulo{
+  font-family:var(--display);
+  font-variation-settings:"wdth" 92,"wght" 600;
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--filo);margin:0;
+}
+
+/* material filmado con el telefono: columna vertical sobre fondo oscuro */
+.panel.vertical .lienzo{display:flex;justify-content:center;align-items:center;padding:0}
+.panel.vertical .lienzo::before{
+  content:"";position:absolute;inset:-8%;
+  background-image:var(--fondo);background-size:cover;background-position:center;
+  filter:blur(40px) saturate(.80) brightness(.56);
+}
+.panel.vertical .lienzo img,.panel.vertical .lienzo video{
+  position:relative;width:auto;height:100%;max-width:100%;object-fit:contain;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);
+}
+.panel.vertical .cartel{max-width:100%}
+
+/* imagen muy luminosa: necesita mas sombra para que el texto respire */
+.panel.densa .velo{background:linear-gradient(to top,rgba(10,9,8,.97) 0%,rgba(10,9,8,.93) 26%,rgba(10,9,8,.6) 50%,rgba(10,9,8,.2) 76%,rgba(10,9,8,.45) 100%)}
+
+/* un panel claro rompe la secuencia oscura: lamina tecnica sobre marfil */
+.panel.clara{background:var(--marfil)}
+.panel.clara .velo{background:linear-gradient(to top,rgba(239,231,215,.97) 0%,rgba(239,231,215,.9) 22%,rgba(239,231,215,.3) 52%,transparent 78%)}
+.panel.clara .marca,.panel.clara .banco h2{color:var(--tinta)}
+.panel.clara .bajada{color:rgba(10,9,8,.66)}
+.panel.clara .rotulo{color:#00786F}
+.panel.clara .ver{color:var(--tinta);border-color:rgba(10,9,8,.22);background:rgba(10,9,8,.04)}
+.panel.clara .ver:hover,.panel.clara .ver:focus-visible{background:var(--tinta);border-color:var(--tinta);color:var(--marfil)}
+
+/* raya Mondrian: un filo vertical + uno horizontal, nada mas */
+.filo-v{position:absolute;top:0;bottom:0;width:1px;background:var(--linea)}
+.filo-h{position:absolute;left:0;right:0;height:1px;background:var(--linea)}
+
+/* ---------- boton ficha ---------- */
+.ver{
+  appearance:none;border:1px solid var(--linea);background:rgba(239,231,215,.06);
+  color:var(--marfil);font-family:var(--display);
+  font-variation-settings:"wdth" 92,"wght" 600;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:12px 20px;border-radius:999px;cursor:pointer;
+  backdrop-filter:blur(8px);transition:background .25s,border-color .25s,color .25s;
+}
+.ver:hover,.ver:focus-visible{background:var(--filo);border-color:var(--filo);color:var(--tinta)}
+:focus-visible{outline:2px solid var(--filo);outline-offset:3px}
+
+/* ---------- portada ---------- */
+.portada .cartel{justify-content:flex-end;gap:20px}
+.firma{
+  font-family:var(--display);
+  font-variation-settings:"wdth" 120,"wght" 900;
+  font-size:clamp(2.6rem,10.5vw,8.5rem);
+  line-height:.84;letter-spacing:-.035em;text-transform:uppercase;margin:0;
+}
+.firma span{display:block}
+.firma span:last-child{font-variation-settings:"wdth" 78,"wght" 300;opacity:.55}
+
+/* ---------- banco ---------- */
+.banco{
+  position:absolute;inset:0;overflow-y:auto;
+  padding-left:max(28px,env(safe-area-inset-left,0px));
+  padding-right:max(28px,env(safe-area-inset-right,0px));
+  padding-block:clamp(48px,9vh,92px);
+}
+.banco h2{
+  font-family:var(--display);font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:clamp(1.9rem,5vw,3.4rem);line-height:.95;letter-spacing:-.02em;
+  text-transform:uppercase;margin:0 0 6px;
+}
+.banco .bajada{margin-bottom:30px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:14px;max-width:1080px}
+.ficha{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--tinta);border:1px solid var(--linea);cursor:pointer;transition:border-color .3s}
+.ficha:hover,.ficha:focus-visible{border-color:var(--filo)}
+.ficha .mas{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;
+  background:rgba(10,9,8,.55);backdrop-filter:blur(6px);display:grid;place-items:center;
+  color:var(--marfil);font-size:.9rem;line-height:1;opacity:0;transition:opacity .3s}
+.ficha:hover .mas,.ficha:focus-visible .mas{opacity:1}
+.ficha img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.04) brightness(.92);transition:filter .4s,transform .6s}
+.ficha:hover img{filter:none;transform:scale(1.04)}
+.ficha::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(to top,rgba(10,9,8,.9),transparent);pointer-events:none}
+.ficha b{
+  position:absolute;left:12px;right:12px;bottom:11px;
+  font-family:var(--display);font-variation-settings:"wdth" 92,"wght" 600;
+  font-size:.7rem;letter-spacing:.1em;line-height:1.35;text-transform:uppercase;font-weight:400;
+  text-shadow:0 1px 10px rgba(10,9,8,.95);
+}
+
+/* ---------- contacto ---------- */
+.contacto{display:flex;align-items:flex-end;height:100%;padding-block:0 clamp(44px,8vh,86px);
+  padding-left:max(28px,env(safe-area-inset-left,0px));
+  padding-right:max(28px,env(safe-area-inset-right,0px));
+}
+.tarjeta{display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:46ch}
+.tarjeta img{width:118px;height:auto;border-radius:3px;display:block}
+.cierre{
+  font-family:var(--display);font-variation-settings:"wdth" 108,"wght" 800;
+  font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:.95;letter-spacing:-.02em;
+  text-transform:uppercase;margin:0;max-width:16ch;text-wrap:balance;
+}
+.cuerpo{display:flex;flex-direction:column;gap:11px;margin:0;max-width:40ch}
+.cuerpo p{margin:0;font-size:clamp(.95rem,1.4vw,1.05rem);line-height:1.55;color:var(--tiza)}
+.cuerpo p.pregunta{color:var(--marfil)}
+.datos{
+  display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;
+  padding-top:16px;border-top:1px solid var(--linea);width:100%;max-width:40ch;
+  font-size:.84rem;color:rgba(239,231,215,.45);
+}
+.datos a{color:rgba(239,231,215,.45);text-decoration:none;transition:color .2s}
+.datos a:hover{color:var(--filo)}
+.datos span{user-select:all}
+
+
+/* selector de idioma: discreto, arriba a la izquierda */
+.idioma{
+  position:fixed;z-index:70;
+  top:calc(16px + env(safe-area-inset-top,0px));
+  left:calc(16px + env(safe-area-inset-left,0px));
+  display:flex;align-items:center;gap:0;
+  font-family:var(--display);font-variation-settings:"wdth" 92,"wght" 600;
+  font-size:.66rem;letter-spacing:.16em;
+  border:1px solid var(--linea);border-radius:999px;
+  background:rgba(10,9,8,.45);backdrop-filter:blur(10px);overflow:hidden;
+}
+.idioma button{
+  appearance:none;border:0;background:none;cursor:pointer;
+  color:rgba(239,231,215,.5);font:inherit;letter-spacing:inherit;
+  padding:8px 13px;transition:color .25s,background .25s;
+}
+.idioma button[aria-pressed="true"]{color:var(--tinta);background:var(--marfil)}
+.idioma button:hover{color:var(--marfil)}
+.idioma button[aria-pressed="true"]:hover{color:var(--tinta)}
+.panel.clara .idioma{}
+
+/* ---------- navegacion ---------- */
+.flecha{
+  position:fixed;top:50%;transform:translateY(-50%);z-index:30;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--linea);background:rgba(10,9,8,.45);backdrop-filter:blur(10px);
+  color:var(--marfil);cursor:pointer;display:grid;place-items:center;
+  transition:opacity .3s,background .25s;
+}
+.flecha svg{width:16px;height:16px}
+.flecha:hover{background:var(--filo);color:var(--tinta)}
+.flecha[disabled]{opacity:0;pointer-events:none}
+.flecha.izq{left:calc(14px + env(safe-area-inset-left,0px))}
+.flecha.der{right:calc(14px + env(safe-area-inset-right,0px))}
+.barra{
+  position:fixed;left:0;right:0;bottom:0;height:2px;z-index:30;
+  background:var(--linea);
+}
+.barra i{display:block;height:100%;background:var(--filo);width:0;transition:width .35s ease}
+.pie{
+  position:fixed;z-index:30;
+  left:calc(28px + env(safe-area-inset-left,0px));
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  font-family:var(--display);font-variation-settings:"wdth" 92,"wght" 600;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tiza);
+  pointer-events:none;transition:opacity .4s;
+}
+
+/* ---------- ficha tecnica (overlay) ---------- */
+.lupa{
+  position:fixed;inset:0;z-index:60;background:var(--tinta);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.lupa-in{
+  max-width:1040px;margin:0 auto;
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
+  padding-block:clamp(60px,9vh,100px) 90px;
+}
+.lupa h3{
+  font-family:var(--display);font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:clamp(1.8rem,5vw,3.2rem);line-height:.95;letter-spacing:-.02em;
+  text-transform:uppercase;margin:0 0 10px;
+}
+.lupa .bajada{margin-bottom:34px}
+.placa{margin:0 0 34px}
+.placa img,.placa video{width:100%;height:auto;display:block;background:var(--humo)}
+.placa figcaption{
+  margin-top:9px;font-size:.82rem;color:var(--tiza);line-height:1.45;
+}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px;margin-bottom:34px}
+.par .placa{margin:0}
+.cerrar{
+  position:fixed;z-index:70;
+  top:calc(16px + env(safe-area-inset-top,0px));
+  right:calc(16px + env(safe-area-inset-right,0px));
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--linea);background:rgba(10,9,8,.7);backdrop-filter:blur(10px);
+  color:var(--marfil);cursor:pointer;display:grid;place-items:center;
+}
+.cerrar:hover{background:var(--filo);color:var(--tinta)}
+.cerrar svg{width:15px;height:15px}
+
+@media (min-width:761px){
+  .cartel,.contacto,.banco{padding-left:max(86px,env(safe-area-inset-left,0px))}
+  .panel.vertical .cartel{max-width:54%}
+}
+@media (max-width:760px){
+  .panel.vertical .lienzo{display:block;padding:0}
+  .panel.vertical .lienzo::before{display:none}
+  .panel.vertical .lienzo img,.panel.vertical .lienzo video{width:100%;height:100%;max-width:100%;object-fit:cover;box-shadow:none}
+}
+@media (max-width:560px){
+  .lienzo.contener img,.lienzo.contener video{padding:9vh 5vw}
+  .flecha{display:none}
+  .pie{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .sala{scroll-behavior:auto}
+  *{transition-duration:.01ms!important}
+}
+</style>
+
+</head>
+<body>
+<main class="sala" id="sala">
+
+  <!-- 1 PORTADA -->
+  <section class="panel portada vertical" data-tono="Federico Castro" style="--fondo:url(bd-ll-produccion.jpg)">
+    <div class="lienzo"><video src="ll-produccion.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Diseño industrial · Buenos Aires</p>
+      <h1 class="firma"><span>Federico</span><span>Castro</span></h1>
+      <p class="bajada">Diseño productos y los llevo hasta la pieza fabricada. Acá hay diez de ellos.</p>
+    </div>
+  </section>
+
+  <!-- MCFLY -->
+  <section class="panel vertical" data-tono="McFly" data-ficha="mcfly" style="--fondo:url(bd-mc-plegado.jpg)">
+    <div class="lienzo"><video src="mc-plegado.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Prototipo funcional · Producto y marca</p>
+      <h2 class="marca">McFly<em>monopatín plegable</em></h2>
+      <p class="bajada">Cierre rápido en dos pasos: un émbolo activa el plegado. Construido y probado.</p>
+      <button class="ver">Ver el mecanismo</button>
+    </div>
+  </section>
+
+  <!-- 2 LUCIEN LUZ -->
+  <section class="panel vertical" data-tono="Lucien Luz" data-ficha="lucien" style="--fondo:url(bd-ll-hero.jpg)">
+    <div class="lienzo"><video src="ll-hero.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Marca propia · En venta</p>
+      <h2 class="marca">Lucien Luz<em>Iluminación</em></h2>
+      <p class="bajada">Diseño la pieza, la imprimo, la armo y la vendo. Sesenta unidades entregadas.</p>
+      <button class="ver">Ver el proyecto</button>
+    </div>
+  </section>
+
+  <!-- CORTADOR -->
+  <section class="panel densa" data-tono="Cortador de pizza" data-ficha="bk-pizza">
+    <div class="lienzo"><video src="pz-real-corte.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Prototipo construido · Fundición de aluminio</p>
+      <h2 class="marca">Cortador<em>de pizza</em></h2>
+      <p class="bajada">Se abre sin herramientas para lavarlo. Cuerpo fundido, hoja circular.</p>
+      <button class="ver">Ver el proyecto</button>
+    </div>
+  </section>
+
+  <!-- MOLINILLO -->
+  <section class="panel densa" data-tono="Molinillo de café" data-ficha="bk-molinillo">
+    <div class="lienzo"><img src="mol-render.jpg" alt="El molinillo con y sin la base rediseñada"></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Rediseño de componente · Inyección en serie</p>
+      <h2 class="marca">Molinillo<em>de café</em></h2>
+      <p class="bajada">Vibraba, hacía ruido y el cable quedaba suelto. Una pieza nueva resuelve las tres cosas.</p>
+      <button class="ver">Ver el desarrollo</button>
+    </div>
+  </section>
+
+  <!-- 3 PERGOLA -->
+
+  <!-- 4 RECIBIDOR -->
+  <section class="panel" data-tono="Recibidor" data-ficha="recibidor">
+    <div class="lienzo"><img src="re-5.jpg" alt="Mueble recibidor instalado"></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Mobiliario · Fabricado e instalado</p>
+      <h2 class="marca">Recibidor<em>para pasillos angostos</em></h2>
+      <p class="bajada">Poco fondo y mucho que guardar. Diseñado, fabricado e instalado.</p>
+      <button class="ver">Ver el proyecto</button>
+    </div>
+  </section>
+
+  <!-- 5 TETERA -->
+  <section class="panel vertical" data-tono="Tetera" data-ficha="tetera" style="--fondo:url(bd-te-moldes.jpg)">
+    <div class="lienzo"><video src="te-moldes.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Cerámica · Colada en barbotina</p>
+      <h2 class="marca">Tetera<em>de molde propio</em></h2>
+      <p class="bajada">Moldes de yeso hechos a mano. Mondrian como punto de partida.</p>
+      <button class="ver">Ver el proceso</button>
+    </div>
+  </section>
+
+  <section class="panel clara" data-tono="Pérgola calada" data-ficha="pergola">
+    <div class="lienzo contener"><img src="pe-hero.jpg" alt="Patrón de calado del panel de la pérgola"></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">FERRA · Acero</p>
+      <h2 class="marca">Pérgola<em>calada</em></h2>
+      <p class="bajada">Setenta y cinco recortes por panel. Treinta y siete por ciento de superficie abierta.</p>
+      <button class="ver">Ver los planos</button>
+    </div>
+  </section>
+
+
+  <!-- 7 BAIREX -->
+  <section class="panel" data-tono="Bairex" data-ficha="bairex">
+    <div class="lienzo"><video src="cb-anim.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Producto y marca</p>
+      <h2 class="marca">Bairex<em>cargo bike urbana</em></h2>
+      <p class="bajada">Carga adelante, a la vista. La postura del que pedalea definió el resto.</p>
+      <button class="ver">Ver el proyecto</button>
+    </div>
+  </section>
+
+  <!-- 8 SISTEMA LUMINICO -->
+  <section class="panel" data-tono="Sosiego Pampa" data-ficha="sistema">
+    <div class="lienzo"><video src="sl-mesa.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">Familia de producto · Con Eugenio Aguirre</p>
+      <h2 class="marca">Sosiego Pampa<em>tres lámparas, una pantalla</em></h2>
+      <p class="bajada">Velador, lámpara de pie y spot de pared comparten exactamente la misma pantalla. Lo único que cambia es el montaje.</p>
+      <button class="ver">Ver la familia</button>
+    </div>
+  </section>
+
+  <!-- 9 CHAPA -->
+  <section class="panel clara" data-tono="Chapa plegada" data-ficha="chapa">
+    <div class="lienzo contener"><img src="fm-1.jpg" alt="Soporte de matafuegos en chapa plegada"></div>
+    <div class="velo"></div>
+    <div class="cartel">
+      <p class="rotulo">FERRA · Chapa</p>
+      <h2 class="marca">Chapa<em>plegada</em></h2>
+      <p class="bajada">Dos piezas de serie: plano, desarrollo de plegado e instructivo de taller.</p>
+      <button class="ver">Ver los planos</button>
+    </div>
+  </section>
+
+  <!-- 10 BANCO -->
+  <section class="panel" data-tono="Más trabajo">
+    <div class="banco">
+      <h2>Más trabajo</h2>
+      <p class="bajada">Ejercicios cortos, piezas de sistema y gráfica. Cada uno con su marca.</p>
+      <div class="grilla">
+        <figure class="ficha" data-ficha="bk-cat" tabindex="0" role="button" aria-label="Caterpillar"><img src="bk-cat.jpg" alt="Caterpillar" loading="lazy"><span class="mas">+</span><b>Caterpillar</b></figure>
+        <figure class="ficha" data-ficha="bk-dirona" tabindex="0" role="button" aria-label="Dirona"><img src="bk-dirona.jpg" alt="Dirona" loading="lazy"><span class="mas">+</span><b>Dirona</b></figure>
+        <figure class="ficha" data-ficha="bk-pingpong" tabindex="0" role="button" aria-label="Ping Pong 3D"><img src="bk-pingpong.jpg" alt="Ping Pong 3D" loading="lazy"><span class="mas">+</span><b>Ping Pong 3D</b></figure>
+        <figure class="ficha" data-ficha="bk-elevador" tabindex="0" role="button" aria-label="Elevador de Sabores"><img src="bk-elevador.jpg" alt="Elevador de Sabores" loading="lazy"><span class="mas">+</span><b>Elevador de Sabores</b></figure>
+        <figure class="ficha" data-ficha="bk-skel" tabindex="0" role="button" aria-label="Skelcore"><img src="bk-skel.jpg" alt="Skelcore" loading="lazy"><span class="mas">+</span><b>Skelcore</b></figure>
+        <figure class="ficha" data-ficha="sf" tabindex="0" role="button" aria-label="Santa Forja"><img src="sf-tile.jpg" alt="Santa Forja" loading="lazy"><span class="mas">+</span><b>Santa Forja</b></figure>
+        <figure class="ficha" data-ficha="cerave" tabindex="0" role="button" aria-label="CeraVe"><img src="cv-tile.jpg" alt="CeraVe" loading="lazy"><span class="mas">+</span><b>CeraVe</b></figure>
+        <figure class="ficha" data-ficha="bk-graf" tabindex="0" role="button" aria-label="Gráfica y fotografía"><img src="gr-1.jpg" alt="Gráfica y fotografía" loading="lazy"><span class="mas">+</span><b>Gráfica y fotografía</b></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 CONTACTO -->
+  <section class="panel" data-tono="Contacto">
+    <div class="contacto">
+      <div class="tarjeta">
+        <img src="retrato.jpg" alt="Retrato de Federico Castro">
+        <h2 class="cierre">¿Qué tenés entre manos?</h2>
+        <div class="cuerpo">
+          <p>Detrás de cada producto hay una pregunta, una necesidad o un problema por resolver.</p>
+          <p>Me interesa el espacio entre lo que se imagina y lo que se puede fabricar.</p>
+          <p class="pregunta">Las ideas no se hacen solas.</p>
+        </div>
+        <div class="datos">
+          <span>castrofedericoj@gmail.com</span>
+          <span>+54 9 11 3309-1386</span>
+          <a href="https://www.linkedin.com/in/federico-castro-di" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="idioma" role="group" aria-label="Idioma">
+  <button type="button" data-lang="es" aria-pressed="true">ES</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<button class="flecha izq" id="izq" aria-label="Anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="flecha der" id="der" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="barra"><i id="barra"></i></div>
+<p class="pie" id="pie">Deslizá →</p>
+
+<script>
+const sala=document.getElementById('sala');
+const paneles=[...sala.querySelectorAll('.panel')];
+const izq=document.getElementById('izq'),der=document.getElementById('der');
+const barra=document.getElementById('barra'),pie=document.getElementById('pie');
+let actual=0;
+
+function ir(i){
+  i=Math.max(0,Math.min(paneles.length-1,i));
+  sala.scrollTo({left:paneles[i].offsetLeft,behavior:'smooth'});
+}
+der.onclick=()=>ir(actual+1);
+izq.onclick=()=>ir(actual-1);
+
+addEventListener('keydown',e=>{
+  if(document.querySelector('.lupa')){ if(e.key==='Escape')cerrarFicha(); return; }
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();ir(actual+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();ir(actual-1)}
+  if(e.key==='Home')ir(0);
+  if(e.key==='End')ir(paneles.length-1);
+});
+
+/* rueda vertical -> avance horizontal */
+let frena=false;
+sala.addEventListener('wheel',e=>{
+  const dentro=e.target.closest('.banco');
+  if(dentro && dentro.scrollHeight>dentro.clientHeight+4) return;
+  if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;
+  e.preventDefault();
+  if(frena)return;
+  if(Math.abs(e.deltaY)>18){frena=true;ir(actual+(e.deltaY>0?1:-1));setTimeout(()=>frena=false,520)}
+},{passive:false});
+
+/* estado + video on/off */
+const obs=new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    const v=en.target.querySelector('video');
+    if(en.isIntersecting){
+      actual=paneles.indexOf(en.target);
+      izq.disabled=actual===0; der.disabled=actual===paneles.length-1;
+      barra.style.width=((actual+1)/paneles.length*100)+'%';
+      pie.style.opacity=actual===0?'1':'0';
+      if(v){v.play().catch(()=>{})}
+    }else if(v && !v.hasAttribute('autoplay')){v.pause()}
+  });
+},{root:sala,threshold:.55});
+paneles.forEach(p=>obs.observe(p));
+barra.style.width=(1/paneles.length*100)+'%';
+
+
+/* ---------- idioma ---------- */
+const EN={"Diseño industrial · Buenos Aires":"Industrial design · Buenos Aires","Prototipo funcional · Producto y marca":"Working prototype · Product and brand","Marca propia · En venta":"My own brand · On sale","Prototipo construido · Fundición de aluminio":"Prototype built · Cast aluminium","Rediseño de componente · Inyección en serie":"Component redesign · Injection moulded","Mobiliario · Fabricado e instalado":"Furniture · Built and installed","Cerámica · Colada en barbotina":"Ceramics · Slip cast","FERRA · Acero":"FERRA · Steel","Producto y marca":"Product and brand","Familia de producto · Con Eugenio Aguirre":"Product family · With Eugenio Aguirre","FERRA · Chapa":"FERRA · Sheet metal","Diseño productos y los llevo hasta la pieza fabricada. Acá hay diez de ellos.":"I design products and take them all the way to the manufactured part. Here are ten of them.","Cierre rápido en dos pasos: un émbolo activa el plegado. Construido y probado.":"Two-step quick release: a plunger triggers the fold. Built and tested.","Diseño la pieza, la imprimo, la armo y la vendo. Sesenta unidades entregadas.":"I design the part, print it, assemble it and sell it. Sixty units delivered.","Se abre sin herramientas para lavarlo. Cuerpo fundido, hoja circular.":"Opens without tools for cleaning. Cast body, circular blade.","Vibraba, hacía ruido y el cable quedaba suelto. Una pieza nueva resuelve las tres cosas.":"It rattled, it was noisy and the cable had nowhere to go. One new part solves all three.","Poco fondo y mucho que guardar. Diseñado, fabricado e instalado.":"Little depth, a lot to store. Designed, built and installed.","Moldes de yeso hechos a mano. Mondrian como punto de partida.":"Plaster moulds made by hand. Mondrian as the starting point.","Setenta y cinco recortes por panel. Treinta y siete por ciento de superficie abierta.":"Seventy-five cut-outs per panel. Thirty-seven per cent open area.","Carga adelante, a la vista. La postura del que pedalea definió el resto.":"Load up front, in plain sight. The rider's posture set everything else.","Velador, lámpara de pie y spot de pared comparten exactamente la misma pantalla. Lo único que cambia es el montaje.":"Table lamp, floor lamp and wall spot share exactly the same shade. Only the mounting changes.","Dos piezas de serie: plano, desarrollo de plegado e instructivo de taller.":"Two production parts: drawing, flat pattern and shop instructions.","Ejercicios cortos, piezas de sistema y gráfica. Cada uno con su marca.":"Short exercises, system parts and graphics. Each with its own brand.","Ver el mecanismo":"See the mechanism","Ver el proyecto":"See the project","Ver el desarrollo":"See the development","Ver el proceso":"See the process","Ver los planos":"See the drawings","Ver la familia":"See the family","Más trabajo":"More work","Gráfica y fotografía":"Graphics and photography","¿Qué tenés entre manos?":"What are you working on?","Deslizá →":"Swipe →","monopatín plegable":"folding scooter","Iluminación":"Lighting","Cortador":"Pizza cutter","de pizza":"cast in aluminium","Molinillo":"Coffee grinder","de café":"a single new part","Recibidor":"Hallway unit","para pasillos angostos":"for narrow corridors","Tetera":"Teapot","de molde propio":"from my own moulds","Pérgola":"Pergola","calada":"in perforated steel","cargo bike urbana":"urban cargo bike","tres lámparas, una pantalla":"three lamps, one shade","Chapa":"Sheet metal","plegada":"folded, not welded","Detrás de cada producto hay una pregunta, una necesidad o un problema por resolver.":"Behind every product there is a question, a need or a problem to solve.","Me interesa el espacio entre lo que se imagina y lo que se puede fabricar.":"What interests me is the space between what gets imagined and what can actually be made.","Las ideas no se hacen solas.":"Ideas don't build themselves.","Marca propia de iluminación. Impresión 3D en serie, componentes normalizados y venta directa.":"My own lighting brand. Batch 3D printing, standard certified components and direct sales.","Sistema de encendido y apagado.":"On/off switch.","Base impresa y portalámparas antes del armado.":"Printed base and lampholder before assembly.","Detalle de la pieza terminada.":"Detail of the finished part.","Ficha técnica de producto.":"Product data sheet.","Componentes eléctricos con certificación IRAM.":"IRAM-certified electrical components.","Despiece de componentes.":"Exploded view of the components.","Comunicación de marca en Instagram.":"Brand communication on Instagram.","Publicación en Mercado Libre.":"Listing on Mercado Libre.","Pérgola calada":"Perforated steel pergola","Estructura de acero para FERRA. Documentación completa: conjunto, despiece, piezas, anidado de corte y notas de fabricación.":"Steel structure for FERRA. Full documentation: assembly, exploded view, part drawings, cutting nest and shop notes.","Vista general de la estructura.":"Overall view of the structure.","Despiece general.":"General exploded view.","Vistas acotadas.":"Dimensioned views.","Planta acotada.":"Dimensioned plan.","Detalle del nudo de encuentro.":"Detail of the joint.","Plano de pieza: panel calado.":"Part drawing: perforated panel.","Plano de pieza: columna.":"Part drawing: column.","Anidado de corte sobre chapa, para aprovechar el material.":"Cutting nest on sheet, to get the most out of the material.","Notas de fabricación para el taller.":"Manufacturing notes for the shop.","Secuencia de armado.":"Assembly sequence.","Montaje en obra.":"Installation on site.","Mueble para pasillos de poco ancho. Diseñado, fabricado e instalado.":"Furniture for narrow corridors. Designed, built and installed.","Lámina de presentación.":"Presentation board.","Vista explotada y herrajes.":"Exploded view and hardware.","Pieza terminada.":"Finished piece.","Detalle de frente.":"Front detail.","Detalle de apertura.":"Opening detail.","Instalado.":"Installed.","Pieza de cerámica colada en barbotina, horneada a 1100 °C y esmaltada a 480 °C. Los moldes de yeso son propios.":"Ceramic piece slip cast, fired at 1100 °C and glazed at 480 °C. The plaster moulds are my own.","Los moldes de yeso abriéndose sobre la pieza colada.":"The plaster moulds opening around the cast piece.","La pieza terminada, en uso.":"The finished piece, in use.","Detalle del pico y el grafismo.":"Detail of the spout and the graphics.","Monopatín plegable. Del corte de chapa al prototipo funcional: el mecanismo se construyó y se probó a mano.":"Folding scooter. From the cutting layout to a working prototype: the mechanism was built and tested by hand.","El prototipo armado, en posición de uso.":"The assembled prototype, ready to ride.","Detalle de la junta y la base.":"Detail of the joint and the base.","Plano de corte: las piezas desplegadas sobre la chapa.":"Cutting layout: the parts laid flat on the sheet.","Las piezas mecanizadas, en el banco.":"The machined parts, on the bench.","La junta armada, probada a mano.":"The assembled joint, tested by hand.","Despiece del conjunto.":"Exploded view of the assembly.","El mecanismo de plegado.":"The folding mechanism.","El sistema rebatible y las dos posiciones de plegado.":"The folding system and its two positions.","Despiece.":"Exploded view.","Secuencia de plegado.":"Folding sequence.","Situación de uso.":"In use.","Producto y marca.":"Product and brand.","Bocetos de exploración.":"Exploratory sketches.","Cargo bike urbana. La ergonomía del conductor ordenó la geometría del cuadro.":"Urban cargo bike. The rider's ergonomics set the geometry of the frame.","La bicicleta completa, en giro.":"The complete bike, turning.","En uso, en la calle.":"In use, on the street.","Render de producto.":"Product render.","Marca.":"Brand.","Estudio de postura y alcance.":"Posture and reach study.","Lámina de desarrollo.":"Development board.","Lámina de detalle.":"Detail board.","Familia de tres luminarias desarrollada en colaboración con el diseñador Eugenio Aguirre, para integrarse a su línea de muebles. Las tres comparten exactamente la misma pantalla: lo único que cambia es el sistema de montaje.":"A family of three luminaires developed with designer Eugenio Aguirre, to sit alongside his furniture line. All three share exactly the same shade: the only thing that changes is the mounting.","El velador, en ambiente.":"The table lamp, in a room.","La lámpara de pie.":"The floor lamp.","La familia completa y el concepto.":"The full family and the concept.","Montelumbre: el velador. Luz puntual para lectura.":"Montelumbre: the table lamp. Focused light for reading.","Estancia: la lámpara de pie, para espacios amplios.":"Estancia: the floor lamp, for larger rooms.","Tajamar: el spot de pared, para acentuar una zona.":"Tajamar: the wall spot, to light one area.","La pantalla compartida y los tres sistemas de montaje.":"The shared shade and the three mounting systems.","Materiales: nogal, cuero y chenille.":"Materials: walnut, leather and chenille.","Plano del velador.":"Table lamp drawing.","Plano del spot de pared.":"Wall spot drawing.","Plano de la lámpara de pie.":"Floor lamp drawing.","Detalle de la pantalla.":"Detail of the shade.","Chapa plegada":"Folded sheet metal","Dos piezas de serie para FERRA en chapa plegada, con su desarrollo e instructivo de taller.":"Two production parts for FERRA in folded sheet metal, with flat patterns and shop instructions.","Soporte de matafuegos.":"Fire extinguisher bracket.","Desarrollo y cotas de plegado.":"Flat pattern and bend dimensions.","Instructivo de fabricación.":"Manufacturing instructions.","Organizador de escritorio.":"Desk organiser.","Desarrollo y plegado.":"Flat pattern and bends.","Cortador de pizza":"Pizza cutter","Pieza en aluminio fundido. Prototipo construido y probado: corta y se abre para lavarlo.":"Cast aluminium piece. Prototype built and tested: it cuts, and it opens up for cleaning.","El prototipo cortando una pizza real.":"The prototype cutting a real pizza.","Se abre sin herramientas para lavarlo.":"It opens without tools for cleaning.","El cuerpo, en giro completo.":"The body, full turn.","El mango se despliega para cortar.":"The handle swings out to cut.","Vista general.":"Overall view.","Mango y eje.":"Handle and axle.","Vista de uso.":"In use.","Detalle de la cuchilla.":"Detail of the blade.","Velador smart impreso en 3D, configurable desde el teléfono. La morfología viene de la oruga de Alicia en el país de las maravillas: de ahí el nombre.":"A 3D printed smart table lamp you set from your phone. The shape comes from the caterpillar in Alice in Wonderland, which is where the name comes from.","El producto real, encendido.":"The real product, switched on.","Lámina de producto: el color se controla desde la app.":"Product board: the colour is set from the app.","Despiece: cuerpo, portalámparas y cable.":"Exploded view: body, lampholder and cable.","Vistas y cotas del cuerpo.":"Views and dimensions of the body.","Humidificador aromatizador impreso en 3D. Prototipo construido y funcionando.":"3D printed aroma humidifier. Prototype built and working.","El prototipo encendido. Niebla, luz y temporizador.":"The prototype running. Mist, light and timer.","Secuencia de uso: tapa, agua, alimentación.":"How it is used: lid, water, power.","Panel de producto: producto real, render y despiece.":"Product board: real product, render and exploded view.","Producto en contexto.":"The product in context.","Comunicación de marca.":"Brand communication.","Molinillo de café":"Coffee grinder","Una sola pieza nueva sobre un electrodoméstico existente: una base que corrige la vibración, el ruido y el guardado del cable, pensada para inyección en serie.":"One new part on an existing appliance: a base that fixes the rattle, the noise and the loose cable, designed for injection moulding.","Antes y después. La base apoya sobre cinco regatones de silicona.":"Before and after. The base sits on five silicone feet.","ABS para la base; los cinco regatones ocultan las fijaciones y cortan la vibración. Unión desmontable a la carcasa.":"ABS for the base; the five silicone feet hide the fixings and damp the vibration. Removable joint to the housing.","Proceso productivo por inyección: matrices y ciclo.":"Injection moulding process: tooling and cycle.","Plano de componente, escala 1:1. Ø80, tolerancia ±0,6 mm.":"Component drawing, 1:1. Ø80, tolerance ±0.6 mm.","Explotada del conjunto: dónde entra la pieza nueva.":"Exploded assembly: where the new part goes.","Kit de ping pong impreso en 3D: paletas, red flexible y soportes. Se arma sobre cualquier mesa y se enrolla para guardarlo.":"3D printed table tennis kit: bats, flexible net and posts. It sets up on any table and rolls up to store.","El kit impreso, armado sobre una mesa y en juego.":"The printed kit, set up on a table and in play.","Las paletas.":"The bats.","Desarrollo y detalle.":"Development and detail.","Especiero con mecanismo de elevación. Producto y marca.":"Spice rack with a lifting mechanism. Product and brand.","El especiero.":"The spice rack.","Lámina de producto.":"Product board.","Despiece del mecanismo.":"Exploded view of the mechanism.","Vistas normalizadas de equipamiento de gimnasio: mismo encuadre, misma escala y mismo fondo para los dos modelos.":"Standardised views of gym equipment: same framing, same scale and same background across both models.","SK-PROPLA-036, isométrica.":"SK-PROPLA-036, isometric.","SK-PROPLA-036, frente.":"SK-PROPLA-036, front.","SK-PROPLA-036, perfil.":"SK-PROPLA-036, side.","SK-PROPLA-032, frente.":"SK-PROPLA-032, front.","SK-PROPLA-032, perfil.":"SK-PROPLA-032, side.","Marca de cuchillería artesanal que ayudé a crear. Trabajé en el taller: desarrollé los moldes con los que se cortan las hojas y los mangos, el proceso productivo y la disposición del taller.":"A handmade knife brand I helped set up. I worked in the shop: I developed the dies used to cut the blades and the handles, the production process and the layout of the workshop.","Piezas terminadas de la marca.":"Finished pieces from the brand.","Producción fotográfica de producto y piezas gráficas.":"Product photography and graphic pieces.","Fotografía de producto.":"Product photography.","Producción de estudio.":"Studio shoot.","Detrás de escena.":"Behind the scenes.","Moodboard.":"Moodboard.","Pieza gráfica.":"Graphic piece.","Activación de marca desarrollada en agencia. Mi trabajo fueron los renders de las piezas y del montaje.":"Brand activation developed at an agency. My work was the renders of the pieces and of the build.","Esfera transitable para el público.":"Walk-in sphere for visitors.","Juego de fuerza: “Niveles de cortisol”.":"Strength game: “Cortisol levels”.","Pileta de pelotas con la marca.":"Branded ball pit.","Montaje general con los podios de producto.":"Overall build with the product plinths.","Invitación del evento.":"Event invitation.","Sin la pieza rediseñada, el electrodoméstico vibra, hace ruido y el cable queda suelto.":"Without the new part the appliance rattles, it is noisy and the cable has nowhere to go."};
+let IDIOMA='es';
+function tr(t){ return (IDIOMA==='en' && EN[t]) ? EN[t] : t; }
+
+/* envolver el texto propio de .marca para poder traducirlo aparte del <em> */
+document.querySelectorAll('.marca').forEach(h=>{
+  const n=h.firstChild;
+  if(n && n.nodeType===3 && n.textContent.trim()){
+    const i=document.createElement('i'); i.className='mt'; i.style.fontStyle='normal';
+    i.textContent=n.textContent.trim(); h.replaceChild(i,n);
+  }
+});
+const TRAD='.rotulo,.marca .mt,.marca em,.bajada,.ver,.banco h2,.ficha b,.cierre,.cuerpo p,.pie';
+document.querySelectorAll(TRAD).forEach(el=>{ el.dataset.es=el.textContent.trim(); });
+
+function aplicarIdioma(l){
+  IDIOMA=l;
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-es]').forEach(el=>{ el.textContent=tr(el.dataset.es); });
+  document.querySelectorAll('.idioma button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false'));
+  const abierta=document.querySelector('.lupa');
+  if(abierta && abierta.dataset.ficha){ cerrarFicha(); abrirFicha(abierta.dataset.ficha); }
+  try{ localStorage.setItem('idioma',l); }catch(e){}
+}
+document.querySelectorAll('.idioma button').forEach(b=>{
+  b.addEventListener('click',()=>aplicarIdioma(b.dataset.lang));
+});
+(function(){
+  let l=null;
+  try{ l=localStorage.getItem('idioma'); }catch(e){}
+  if(!l) l=(navigator.language||'es').toLowerCase().startsWith('en')?'en':'es';
+  if(l==='en') aplicarIdioma('en'); else aplicarIdioma('es');
+})();
+
+/* ---------- fichas tecnicas ---------- */
+const FICHAS={
+  lucien:{t:'Lucien Luz',d:'Marca propia de iluminación. Impresión 3D en serie, componentes normalizados y venta directa.',
+    i:[['v','ll-regulacion.mp4','Sistema de encendido y apagado.'],
+       ['i','ll-1.jpg','Base impresa y portalámparas antes del armado.'],
+       ['i','ll-2.jpg','Detalle de la pieza terminada.'],
+       ['i','ll-ficha.jpg','Ficha técnica de producto.'],
+       ['i','ll-iram.jpg','Componentes eléctricos con certificación IRAM.'],
+       ['i','ll-comp.jpg','Despiece de componentes.'],
+       ['i','ll-ig.jpg','Comunicación de marca en Instagram.'],
+       ['i','ll-ml.jpg','Publicación en Mercado Libre.']]},
+  pergola:{t:'Pérgola calada',d:'Estructura de acero para FERRA. Documentación completa: conjunto, despiece, piezas, anidado de corte y notas de fabricación.',
+    i:[['i','pe-1.jpg','Vista general de la estructura.'],
+       ['i','pe-despiece.jpg','Despiece general.'],
+       ['i','pe-vistas.jpg','Vistas acotadas.'],
+       ['i','pe-planta.jpg','Planta acotada.'],
+       ['i','pe-nudo.jpg','Detalle del nudo de encuentro.'],
+       ['i','pe-panel.jpg','Plano de pieza: panel calado.'],
+       ['i','pe-columna.jpg','Plano de pieza: columna.'],
+       ['i','pe-anidado.jpg','Anidado de corte sobre chapa, para aprovechar el material.'],
+       ['i','pe-notas.jpg','Notas de fabricación para el taller.'],
+       ['i','pe-taller.jpg','Secuencia de armado.'],
+       ['i','pe-obra.jpg','Montaje en obra.']]},
+  recibidor:{t:'Recibidor',d:'Mueble para pasillos de poco ancho. Diseñado, fabricado e instalado.',
+    i:[['i','re-render.jpg','Lámina de presentación.'],
+       ['i','re-explotada.jpg','Vista explotada y herrajes.'],
+       ['i','re-2.jpg','Pieza terminada.'],['i','re-3.jpg','Detalle de frente.'],
+       ['i','re-4.jpg','Detalle de apertura.'],['i','re-5.jpg','Instalado.']]},
+  tetera:{t:'Tetera',d:'Pieza de cerámica colada en barbotina, horneada a 1100 °C y esmaltada a 480 °C. Los moldes de yeso son propios.',
+    i:[['v','te-moldes.mp4','Los moldes de yeso abriéndose sobre la pieza colada.'],
+       ['v','te-servido.mp4','La pieza terminada, en uso.'],
+       ['i','te-1.jpg','Detalle del pico y el grafismo.']]},
+  mcfly:{t:'McFly',d:'Monopatín plegable. Del corte de chapa al prototipo funcional: el mecanismo se construyó y se probó a mano.',
+    i:[['i','mc-proto-1.jpg','El prototipo armado, en posición de uso.'],
+       ['i','mc-proto-2.jpg','Detalle de la junta y la base.'],
+       ['v','mc-plano.mp4','Plano de corte: las piezas desplegadas sobre la chapa.'],
+       ['v','mc-piezas.mp4','Las piezas mecanizadas, en el banco.'],
+       ['v','mc-junta.mp4','La junta armada, probada a mano.'],
+       ['v','mc-despiece.mp4','Despiece del conjunto.'],
+       ['i','mc-mec.jpg','El mecanismo de plegado.'],
+       ['i','mc-pos.jpg','El sistema rebatible y las dos posiciones de plegado.'],
+       ['i','mc-desp.jpg','Despiece.'],
+       ['i','mc-pleg.jpg','Secuencia de plegado.'],
+       ['i','mc-uso.jpg','Situación de uso.'],
+       ['i','mc-portada.jpg','Producto y marca.'],
+       ['i','mc-boc.jpg','Bocetos de exploración.']]},
+  bairex:{t:'Bairex',d:'Cargo bike urbana. La ergonomía del conductor ordenó la geometría del cuadro.',
+    i:[['v','cb-anim.mp4','La bicicleta completa, en giro.'],
+       ['i','cb-1.jpg','En uso, en la calle.'],
+       ['i','cb-render.jpg','Render de producto.'],
+       ['i','cb-marca.jpg','Marca.'],
+       ['i','cb-ergo.jpg','Estudio de postura y alcance.'],
+       ['i','cb-l1.jpg','Lámina de desarrollo.'],
+       ['i','cb-l2.jpg','Lámina de detalle.']]},
+  sistema:{t:'Sosiego Pampa',d:'Familia de tres luminarias desarrollada en colaboración con el diseñador Eugenio Aguirre, para integrarse a su línea de muebles. Las tres comparten exactamente la misma pantalla: lo único que cambia es el sistema de montaje.',
+    i:[['v','sl-mesa.mp4','El velador, en ambiente.'],
+       ['v','sl-pie.mp4','La lámpara de pie.'],
+       ['i','sl-concepto.jpg','La familia completa y el concepto.'],
+       ['i','sl-monte.jpg','Montelumbre: el velador. Luz puntual para lectura.'],
+       ['i','sl-est.jpg','Estancia: la lámpara de pie, para espacios amplios.'],
+       ['i','sl-tajamar.jpg','Tajamar: el spot de pared, para acentuar una zona.'],
+       ['i','sl-pampa.jpg','La pantalla compartida y los tres sistemas de montaje.'],
+       ['i','sl-tecnica.jpg','Materiales: nogal, cuero y chenille.'],
+       ['i','sl-p1.jpg','Plano del velador.'],
+       ['i','sl-p3.jpg','Plano del spot de pared.'],
+       ['i','sl-p2.jpg','Plano de la lámpara de pie.'],
+       ['i','sl-1.jpg','Detalle de la pantalla.']]},
+  chapa:{t:'Chapa plegada',d:'Dos piezas de serie para FERRA en chapa plegada, con su desarrollo e instructivo de taller.',
+    i:[['i','fm-1.jpg','Soporte de matafuegos.'],
+       ['i','fm-des.jpg','Desarrollo y cotas de plegado.'],
+       ['i','fm-inst.jpg','Instructivo de fabricación.'],
+       ['i','fo-1.jpg','Organizador de escritorio.'],
+       ['i','fo-des.jpg','Desarrollo y plegado.'],
+       ['i','fo-inst.jpg','Instructivo de fabricación.']]},
+  'bk-pizza':{t:'Cortador de pizza',d:'Pieza en aluminio fundido. Prototipo construido y probado: corta y se abre para lavarlo.',
+    i:[['v','pz-real-corte.mp4','El prototipo cortando una pizza real.'],
+       ['v','pz-real-agua.mp4','Se abre sin herramientas para lavarlo.'],
+       ['v','pz-giro.mp4','El cuerpo, en giro completo.'],
+       ['v','pz-mango.mp4','El mango se despliega para cortar.'],
+       ['v','pz-despiece.mp4','Despiece del conjunto.'],
+       ['i','bk-pizza.jpg','Vista general.'],['i','bk-pizza-2.jpg','Mango y eje.'],
+       ['i','bk-pizza-3.jpg','Vista de uso.'],['i','bk-pizza-4.jpg','Detalle de la cuchilla.']]},
+  'bk-cat':{t:'Caterpillar',d:'Velador smart impreso en 3D, configurable desde el teléfono. La morfología viene de la oruga de Alicia en el país de las maravillas: de ahí el nombre.',
+    i:[['i','bk-cat.jpg','El producto real, encendido.'],
+       ['i','bk-cat-panel.jpg','Lámina de producto: el color se controla desde la app.'],
+       ['i','bk-cat-plano.jpg','Despiece: cuerpo, portalámparas y cable.'],
+       ['i','bk-cat-plano2.jpg','Vistas y cotas del cuerpo.']]},
+  'bk-dirona':{t:'Dirona',d:'Humidificador aromatizador impreso en 3D. Prototipo construido y funcionando.',
+    i:[['v','dir-real.mp4','El prototipo encendido. Niebla, luz y temporizador.'],
+       ['v','dir-uso.mp4','Secuencia de uso: tapa, agua, alimentación.'],
+       ['i','bk-dirona-panel.jpg','Panel de producto: producto real, render y despiece.'],
+       ['i','bk-dirona-a.jpg','Producto en contexto.'],
+       ['i','bk-dirona-b.jpg','Comunicación de marca.']]},
+  'bk-molinillo':{t:'Molinillo de café',d:'Una sola pieza nueva sobre un electrodoméstico existente: una base que corrige la vibración, el ruido y el guardado del cable, pensada para inyección en serie.',
+    i:[['i','mol-problema.jpg','Sin la pieza rediseñada, el electrodoméstico vibra, hace ruido y el cable queda suelto.'],
+       ['i','mol-render.jpg','Antes y después. La base apoya sobre cinco regatones de silicona.'],
+       ['i','mol-tecnico.jpg','ABS para la base; los cinco regatones ocultan las fijaciones y cortan la vibración. Unión desmontable a la carcasa.'],
+       ['i','mol-inyeccion.jpg','Proceso productivo por inyección: matrices y ciclo.'],
+       ['i','mol-plano.jpg','Plano de componente, escala 1:1. Ø80, tolerancia ±0,6 mm.'],
+       ['i','mol-explotada.jpg','Explotada del conjunto: dónde entra la pieza nueva.']]},
+  'bk-pingpong':{t:'Ping Pong 3D',d:'Kit de ping pong impreso en 3D: paletas, red flexible y soportes. Se arma sobre cualquier mesa y se enrolla para guardarlo.',
+    i:[['v','pp-real.mp4','El kit impreso, armado sobre una mesa y en juego.'],
+       ['i','bk-pingpong-a.jpg','Las paletas.'],
+       ['i','bk-pingpong-b.jpg','Desarrollo y detalle.']]},
+  'bk-elevador':{t:'Elevador de Sabores',d:'Especiero con mecanismo de elevación. Producto y marca.',
+    i:[['i','bk-elevador.jpg','El especiero.'],['i','bk-elev-panel.jpg','Lámina de producto.'],
+       ['i','bk-elev-despiece.jpg','Despiece del mecanismo.']]},
+  'bk-skel':{t:'Skelcore',d:'Vistas normalizadas de equipamiento de gimnasio: mismo encuadre, misma escala y mismo fondo para los dos modelos.',
+    i:[['i','sk-1.jpg','SK-PROPLA-036, isométrica.'],['i','sk-2.jpg','SK-PROPLA-036, frente.'],
+       ['i','sk-3.jpg','SK-PROPLA-036, perfil.'],['i','sk-4.jpg','SK-PROPLA-032, frente.'],
+       ['i','sk-5.jpg','SK-PROPLA-032, perfil.']]},
+  'sf':{t:'Santa Forja',d:'Marca de cuchillería artesanal que ayudé a crear. Trabajé en el taller: desarrollé los moldes con los que se cortan las hojas y los mangos, el proceso productivo y la disposición del taller.',
+    i:[['i','sf-1.jpg','Piezas terminadas de la marca.']]},
+  'bk-graf':{t:'Gráfica y fotografía',d:'Producción fotográfica de producto y piezas gráficas.',
+    i:[['i','gr-1.jpg','Fotografía de producto.'],['i','bk-graf-4.jpg','Producción de estudio.'],
+       ['i','bk-graf-3.jpg','Detrás de escena.'],['i','bk-graf-2.jpg','Moodboard.'],
+       ['i','bk-graf-5.jpg','Pieza gráfica.']]},
+  'cerave':{t:'CeraVe',d:'Activación de marca desarrollada en agencia. Mi trabajo fueron los renders de las piezas y del montaje.',
+    i:[['i','cv-globo.jpg','Esfera transitable para el público.'],
+       ['i','cv-cortisol.jpg','Juego de fuerza: “Niveles de cortisol”.'],
+       ['i','cv-pileta.jpg','Pileta de pelotas con la marca.'],
+       ['i','cv-stand.jpg','Montaje general con los podios de producto.'],
+       ['i','cv-invitacion.jpg','Invitación del evento.']]}
+};
+
+function abrirFicha(k){
+  const f=FICHAS[k]; if(!f)return;
+  const o=document.createElement('div'); o.className='lupa';
+  const piezas=f.i.map(([t,src,cap])=>
+    `<figure class="placa">${t==='v'
+      ?`<video src="${src}" autoplay muted loop playsinline preload="none"></video>`
+      :`<img src="${src}" alt="${tr(cap).replace(/"/g,'')}" loading="lazy">`}
+      ${cap?`<figcaption>${tr(cap)}</figcaption>`:''}</figure>`).join('');
+  o.dataset.ficha=k;
+  o.innerHTML=`<div class="lupa-in"><h3>${tr(f.t)}</h3><p class="bajada">${tr(f.d)}</p>${piezas}</div>`;
+  const x=document.createElement('button');
+  x.className='cerrar'; x.setAttribute('aria-label','Cerrar');
+  x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+  x.onclick=cerrarFicha;
+  document.body.append(o,x); o.focus(); x.focus();
+}
+function cerrarFicha(){
+  document.querySelector('.lupa')?.remove();
+  document.querySelector('.cerrar')?.remove();
+}
+paneles.forEach(p=>{
+  const b=p.querySelector('.ver');
+  if(b)b.onclick=()=>abrirFicha(p.dataset.ficha);
+});
+document.querySelectorAll('.grilla .ficha').forEach(f=>{
+  f.addEventListener('click',()=>abrirFicha(f.dataset.ficha));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirFicha(f.dataset.ficha)}});
+});
+</script>
+
+</body>
+</html>
